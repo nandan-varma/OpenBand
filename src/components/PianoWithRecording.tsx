@@ -1,13 +1,10 @@
 import React from 'react';
 import { Piano } from 'react-piano';
-import { RecordingEvent, Recording, PianoWithRecordingProps } from '@/types';
+import { RecordingEvent, PianoWithRecordingProps } from '@/types';
 
 interface StopNoteInputParams {
   prevActiveNotes: number[];
 }
-
-const DURATION_UNIT = 0.2;
-const DEFAULT_NOTE_DURATION = DURATION_UNIT;
 
 const PianoWithRecording: React.FC<PianoWithRecordingProps> = ({
   playNote,

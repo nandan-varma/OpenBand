@@ -1,12 +1,8 @@
-"use client";
-
 import React from 'react';
-import ReactDOM from 'react-dom';
-import _ from 'lodash';
-import { Piano, KeyboardShortcuts, MidiNumbers } from 'react-piano';
+import { KeyboardShortcuts, MidiNumbers } from 'react-piano';
 import SoundfontProvider from '@/components/SoundfontProvider';
 import PianoWithRecording from '@/components/PianoWithRecording';
-import RecordSaving from '@/components/RecordSaving';
+import { useDocumentMeta } from '@/lib/use-document-meta';
 import { RecordingEvent, Recording, PianoPageState, PianoPageProps } from '@/types';
 
 // webkitAudioContext fallback needed to support Safari
@@ -72,7 +68,7 @@ const getResponsivePianoWidth = (): number => {
   return Math.min(800, windowWidth - 40); // Desktop
 };
 
-class PianoPage extends React.Component<PianoPageProps, PianoPageState> {
+class PianoStudio extends React.Component<PianoPageProps, PianoPageState> {
   private scheduledEvents: NodeJS.Timeout[] = [];
   private playNoteCallback?: (midiNumber: number, velocity?: number) => void;
   private stopNoteCallback?: (midiNumber: number) => void;
@@ -335,8 +331,6 @@ class PianoPage extends React.Component<PianoPageProps, PianoPageState> {
 
     return (
       <div className="piano-app">
-        <title>OpenBand Piano Studio</title>
-
         {/* Header */}
         <header className="app-header">
           <div className="header-content">
@@ -533,4 +527,7 @@ class PianoPage extends React.Component<PianoPageProps, PianoPageState> {
     );
   }
 }
-export default PianoPage;
+export function PianoPage() {
+  useDocumentMeta("OpenBand Piano Studio");
+  return <PianoStudio />;
+}
